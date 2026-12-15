@@ -1,83 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="24dp"
-    android:background="#F8F9FA">
-
-    <!-- App Title -->
-    <TextView
-        android:id="@+id/tvAppTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="StudySync"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="#1A73E8" />
-
-    <TextView
-        android:id="@+id/tvAppSubtitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Campus Study &amp; Assignment Manager"
-        android:textSize="14sp"
-        android:textColor="#5F6368"
-        android:layout_marginBottom="16dp"/>
-
-    <!-- Student Info Card -->
-    <androidx.cardview.widget.CardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginBottom="24dp"
-        android:elevation="2dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="16dp">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Developer: Kunwar Bibek"
-                android:textStyle="bold"
-                android:textColor="#202124"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Student ID: 2025621097"
-                android:textColor="#5F6368"/>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F3F5F9" android:padding="20dp">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="StudySync" android:textColor="#1E3A8A" android:textSize="30sp" android:textStyle="bold" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Campus Study Group &amp; Assignment Manager" android:textColor="#64748B" android:textSize="14sp" />
+    <com.google.android.material.card.MaterialCardView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" app:cardBackgroundColor="#1E3A8A" app:cardCornerRadius="16dp" app:cardElevation="3dp">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="STUDENT PROFILE" android:textColor="#93C5FD" android:textSize="11sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Kunwar Bibek" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Student ID: 2025621097 • Mobile App Dev" android:textColor="#DBEAFE" android:textSize="13sp" />
+      </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:orientation="horizontal" android:weightSum="2">
+      <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="14dp" app:cardElevation="2dp" android:layout_marginEnd="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+          <TextView android:id="@+id/tvGroupCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#1D4ED8" android:textSize="28sp" android:textStyle="bold" />
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Study Groups" android:textColor="#64748B" android:textSize="13sp" />
         </LinearLayout>
-    </androidx.cardview.widget.CardView>
-
-    <!-- Action Buttons / Management -->
-    <Button
-        android:id="@+id/btnViewGroups"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Manage Study Groups"
-        android:layout_marginBottom="12dp"
-        android:backgroundTint="#1A73E8"/>
-
-    <Button
-        android:id="@+id/btnViewTasks"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="View Assignments &amp; Tasks"
-        android:layout_marginBottom="24dp"
-        android:backgroundTint="#1A73E8"/>
-
-    <!-- Database Status Output -->
-    <TextView
-        android:id="@+id/tvDbStatus"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Database Status: Initializing Room..."
-        android:textSize="14sp"
-        android:textColor="#137333"
-        android:textStyle="italic"/>
-
-</LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+      <com.google.android.material.card.MaterialCardView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" app:cardBackgroundColor="#FFFFFF" app:cardCornerRadius="14dp" app:cardElevation="2dp" android:layout_marginStart="8dp">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="16dp">
+          <TextView android:id="@+id/tvPendingTaskCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="#047857" android:textSize="28sp" android:textStyle="bold" />
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pending Tasks" android:textColor="#64748B" android:textSize="13sp" />
+        </LinearLayout>
+      </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    <Button android:id="@+id/btnViewGroups" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="24dp" android:backgroundTint="#1D4ED8" android:text="Manage Study Groups" android:textColor="#FFFFFF" android:textSize="16sp" app:cornerRadius="12dp" />
+    <Button android:id="@+id/btnViewTasks" android:layout_width="match_parent" android:layout_height="58dp" android:layout_marginTop="12dp" android:backgroundTint="#0F766E" android:text="View Assignments &amp; Tasks" android:textColor="#FFFFFF" android:textSize="16sp" app:cornerRadius="12dp" />
+  </LinearLayout>
+</ScrollView>

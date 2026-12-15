@@ -24,3 +24,8 @@ local.properties
 /kotlin-profile/
 /build/
 **/build/
+
+caches/
+wrapper/
+*.apk
+

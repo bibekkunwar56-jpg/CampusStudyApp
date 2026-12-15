@@ -1,27 +1,16 @@
 package com.example.campusstudyapp
-
 import android.app.Application
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.asLiveData
-import androidx.lifecycle.viewModelScope
-import com.example.campusstudyapp.data.local.AppDatabase
-import com.example.campusstudyapp.data.local.StudyGroupEntity
-import com.example.campusstudyapp.data.local.TaskEntity
+import androidx.lifecycle.*
+import com.example.campusstudyapp.data.local.*
 import kotlinx.coroutines.launch
 
 class CampusViewModel(application: Application) : AndroidViewModel(application) {
-    private val repository: CampusRepository = AppDatabase.getDatabase(application).let { db ->
-        CampusRepository(db.taskDao(), db.studyGroupDao())
-    }
-    
+    private val repository = AppDatabase.getDatabase(application).let { CampusRepository(it.taskDao(), it.studyGroupDao()) }
     val allTasks = repository.allTasks.asLiveData()
     val allGroups = repository.allGroups.asLiveData()
-
-    fun insertTask(task: TaskEntity) = viewModelScope.launch {
-        repository.insertTask(task)
-    }
-
-    fun insertGroup(group: StudyGroupEntity) = viewModelScope.launch {
-        repository.insertGroup(group)
-    }
+    fun insertTask(task: TaskEntity) = viewModelScope.launch { repository.insertTask(task) }
+    fun updateTask(task: TaskEntity) = viewModelScope.launch { repository.updateTask(task) }
+    fun deleteTask(task: TaskEntity) = viewModelScope.launch { repository.deleteTask(task) }
+    fun insertGroup(group: StudyGroupEntity) = viewModelScope.launch { repository.insertGroup(group) }
+    fun deleteGroup(group: StudyGroupEntity) = viewModelScope.launch { repository.deleteGroup(group) }
 }

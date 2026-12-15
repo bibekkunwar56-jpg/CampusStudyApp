@@ -1,40 +1,24 @@
 package com.example.campusstudyapp.adapter
-
 import android.view.LayoutInflater
 import android.view.ViewGroup
-import androidx.recyclerview.widget.DiffUtil
-import androidx.recyclerview.widget.ListAdapter
-import androidx.recyclerview.widget.RecyclerView
+import androidx.recyclerview.widget.*
 import com.example.campusstudyapp.data.local.StudyGroupEntity
 import com.example.campusstudyapp.databinding.ItemStudyGroupBinding
 
-class StudyGroupAdapter : ListAdapter<StudyGroupEntity, StudyGroupAdapter.StudyGroupViewHolder>(DiffCallback) {
-
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): StudyGroupViewHolder {
-        val binding = ItemStudyGroupBinding.inflate(LayoutInflater.from(parent.context), parent, false)
-        return StudyGroupViewHolder(binding)
+class StudyGroupAdapter(private val onGroupClick: (StudyGroupEntity) -> Unit) :
+    ListAdapter<StudyGroupEntity, StudyGroupAdapter.VH>(Diff) {
+    override fun onCreateViewHolder(p: ViewGroup, t: Int) = VH(ItemStudyGroupBinding.inflate(LayoutInflater.from(p.context), p, false))
+    override fun onBindViewHolder(h: VH, pos: Int) {
+        val g = getItem(pos)
+        h.b.tvGroupTitle.text = g.title
+        h.b.tvGroupCategory.text = g.category
+        h.b.tvGroupCapacity.text = "Max: ${g.maxMembers} Members"
+        h.b.tvGroupDescription.text = g.description
+        h.itemView.setOnClickListener { onGroupClick(g) }
     }
-
-    override fun onBindViewHolder(holder: StudyGroupViewHolder, position: Int) {
-        holder.bind(getItem(position))
-    }
-
-    class StudyGroupViewHolder(private val binding: ItemStudyGroupBinding) : RecyclerView.ViewHolder(binding.root) {
-        fun bind(group: StudyGroupEntity) {
-            binding.tvGroupTitle.text = group.title
-            binding.tvGroupCategory.text = group.category
-            binding.tvGroupCapacity.text = "Capacity: ${group.maxMembers}"
-            binding.tvGroupDescription.text = group.description
-        }
-    }
-
-    companion object DiffCallback : DiffUtil.ItemCallback<StudyGroupEntity>() {
-        override fun areItemsTheSame(oldItem: StudyGroupEntity, newItem: StudyGroupEntity): Boolean {
-            return oldItem.id == newItem.id
-        }
-
-        override fun areContentsTheSame(oldItem: StudyGroupEntity, newItem: StudyGroupEntity): Boolean {
-            return oldItem == newItem
-        }
+    class VH(val b: ItemStudyGroupBinding) : RecyclerView.ViewHolder(b.root)
+    companion object Diff : DiffUtil.ItemCallback<StudyGroupEntity>() {
+        override fun areItemsTheSame(a: StudyGroupEntity, b: StudyGroupEntity) = a.id == b.id
+        override fun areContentsTheSame(a: StudyGroupEntity, b: StudyGroupEntity) = a == b
     }
 }
