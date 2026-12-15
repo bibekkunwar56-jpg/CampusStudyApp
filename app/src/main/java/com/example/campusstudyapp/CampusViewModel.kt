@@ -1,4 +1,4 @@
-package com.example.campusstudyapp
+﻿package com.example.campusstudyapp
 import android.app.Application
 import androidx.lifecycle.*
 import com.example.campusstudyapp.data.local.*
@@ -12,5 +12,6 @@ class CampusViewModel(application: Application) : AndroidViewModel(application) 
     fun updateTask(task: TaskEntity) = viewModelScope.launch { repository.updateTask(task) }
     fun deleteTask(task: TaskEntity) = viewModelScope.launch { repository.deleteTask(task) }
     fun insertGroup(group: StudyGroupEntity) = viewModelScope.launch { repository.insertGroup(group) }
+    fun updateGroup(group: StudyGroupEntity) = viewModelScope.launch { repository.updateGroup(group) }
     fun deleteGroup(group: StudyGroupEntity) = viewModelScope.launch { repository.deleteGroup(group) }
 }

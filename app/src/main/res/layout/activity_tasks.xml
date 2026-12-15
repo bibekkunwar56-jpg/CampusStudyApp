@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#F3F5F9" android:orientation="vertical" android:padding="16dp">
   <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-    <Button android:id="@+id/btnBackTasks" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="← Back" style="@style/Widget.Material3.Button.TextButton" />
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Assignments &amp; Tasks" android:textColor="#0F766E" android:textSize="22sp" android:textStyle="bold" />
+    <Button android:id="@+id/btnBackTasks" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="← Back" />
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="Assignments &amp; Tasks" android:textColor="#0F766E" android:textSize="21sp" android:textStyle="bold" />
+  </LinearLayout>
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal" android:weightSum="4">
+    <Button android:id="@+id/btnFilterAllTasks" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:text="All" android:textSize="11sp" />
+    <Button android:id="@+id/btnFilterPending" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:text="Pending" android:textSize="11sp" />
+    <Button android:id="@+id/btnFilterCompleted" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:text="Done" android:textSize="11sp" />
+    <Button android:id="@+id/btnFilterMyTasks" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="40dp" android:layout_weight="1" android:paddingLeft="2dp" android:paddingRight="2dp" android:text="My Tasks" android:textSize="11sp" />
   </LinearLayout>
   <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvTasks" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="8dp" android:layout_weight="1" />
-  <Button android:id="@+id/btnAddTask" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="10dp" android:backgroundTint="#0F766E" android:text="+ Add Assignment / Task" android:textColor="#FFFFFF" app:cornerRadius="12dp" />
+  <Button android:id="@+id/btnAddTask" android:layout_width="match_parent" android:layout_height="54dp" android:layout_marginTop="8dp" android:backgroundTint="#0F766E" android:text="+ Add Assignment / Task" android:textColor="#FFFFFF" app:cornerRadius="12dp" />
 </LinearLayout>
